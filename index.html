@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>胡维维 · P251012162 · 平时作业作品集</title>
+<style>
+  :root{
+    --ink:#1c1c1e;
+    --ink-soft:#5b5f66;
+    --ink-faint:#8b9099;
+    --line:#e4e2dd;
+    --paper:#faf8f5;
+    --card:#ffffff;
+    --accent:#9c2f2f;
+    --accent-soft:#c0504a;
+    --gold:#b08a4a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","STSong","SimSun","Noto Serif SC",Georgia,serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+
+  /* ---------- 页头 ---------- */
+  header{
+    padding:64px 0 40px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  header::before{
+    content:"";
+    position:absolute;top:-70px;right:-60px;
+    width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle,rgba(156,47,47,.07),transparent 68%);
+  }
+  .eyebrow{
+    font-size:13px;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--gold);font-family:"Helvetica Neue",Arial,sans-serif;
+    margin-bottom:18px;
+  }
+  h1{
+    font-size:clamp(30px,4.6vw,46px);
+    font-weight:600;letter-spacing:.06em;
+    margin-bottom:16px;
+  }
+  h1 .sep{color:var(--accent);margin:0 .18em}
+  .sub{
+    font-size:15px;color:var(--ink-soft);max-width:660px;
+  }
+  .meta-row{
+    margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 26px;
+    font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;
+  }
+  .meta-row span{color:var(--ink-faint)}
+  .meta-row b{color:var(--ink);font-weight:600}
+
+  /* ---------- 总览条 ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:12px;
+    overflow:hidden;margin:40px 0 8px;
+  }
+  .stats div{background:var(--card);padding:20px 22px}
+  .stats .n{font-size:26px;font-weight:600;letter-spacing:.02em;font-family:"Helvetica Neue",Arial,sans-serif}
+  .stats .l{font-size:12.5px;color:var(--ink-faint);letter-spacing:.1em;margin-top:2px}
+
+  /* ---------- 章节题 ---------- */
+  .sec-head{
+    display:flex;align-items:baseline;gap:14px;
+    margin:56px 0 26px;
+  }
+  .sec-head h2{font-size:21px;font-weight:600;letter-spacing:.08em}
+  .sec-head .rule{flex:1;height:1px;background:var(--line)}
+  .sec-head .note{font-size:13px;color:var(--ink-faint);font-family:"Helvetica Neue",Arial,sans-serif}
+
+  /* ---------- 作品网格 ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+    gap:24px;
+  }
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:14px;overflow:hidden;
+    display:flex;flex-direction:column;
+    transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+    cursor:pointer;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 34px -18px rgba(28,28,30,.32);
+    border-color:#d8d4cd;
+  }
+  .card .thumb{
+    position:relative;aspect-ratio:16/9;background:#131313;overflow:hidden;
+  }
+  .card .thumb img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .5s ease;
+  }
+  .card:hover .thumb img{transform:scale(1.045)}
+  .card .play{
+    position:absolute;inset:0;display:grid;place-items:center;
+    background:linear-gradient(to top,rgba(0,0,0,.42),rgba(0,0,0,.06) 55%,rgba(0,0,0,.16));
+  }
+  .card .play i{
+    width:58px;height:58px;border-radius:50%;
+    border:2px solid rgba(255,255,255,.9);
+    background:rgba(20,20,20,.34);backdrop-filter:blur(3px);
+    display:grid;place-items:center;
+    transition:transform .28s ease,background .28s ease;
+  }
+  .card:hover .play i{transform:scale(1.08);background:rgba(156,47,47,.72)}
+  .card .play i::after{
+    content:"";width:0;height:0;margin-left:4px;
+    border-left:15px solid rgba(255,255,255,.95);
+    border-top:9px solid transparent;border-bottom:9px solid transparent;
+  }
+  .card .dur{
+    position:absolute;right:10px;bottom:10px;
+    font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;
+    color:#fff;background:rgba(0,0,0,.62);
+    padding:2px 8px;border-radius:5px;letter-spacing:.04em;
+  }
+  .card .idx{
+    position:absolute;left:12px;top:10px;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12px;color:rgba(255,255,255,.92);
+    background:rgba(0,0,0,.42);padding:2px 9px;border-radius:5px;
+    letter-spacing:.12em;
+  }
+  .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .card h3{font-size:18px;font-weight:600;letter-spacing:.03em}
+  .card .tag{
+    font-size:11.5px;color:var(--accent);
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.14em;
+  }
+  .card p{font-size:13.5px;color:var(--ink-soft);line-height:1.72;flex:1}
+  .card .dl{
+    margin-top:4px;font-size:12.5px;color:var(--ink-faint);
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    display:flex;align-items:center;gap:6px;
+    text-decoration:none;
+  }
+  .card .dl:hover{color:var(--accent)}
+  .card .dl::before{content:"↓";font-size:13px}
+
+  /* ---------- 弹窗播放器 ---------- */
+  .modal{
+    position:fixed;inset:0;z-index:60;display:none;
+    background:rgba(14,14,16,.86);backdrop-filter:blur(6px);
+    padding:24px;overflow-y:auto;
+  }
+  .modal.on{display:flex;align-items:center;justify-content:center}
+  .modal .box{
+    background:#000;border-radius:14px;overflow:hidden;
+    width:min(1020px,100%);position:relative;
+    box-shadow:0 30px 80px -30px rgba(0,0,0,.8);
+  }
+  .modal video{width:100%;display:block;background:#000;max-height:76vh}
+  .modal .cap{
+    background:var(--card);padding:16px 22px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .modal .cap h3{font-size:17px;font-weight:600}
+  .modal .cap span{font-size:12.5px;color:var(--ink-faint);font-family:"Helvetica Neue",Arial,sans-serif}
+  .modal .close{
+    position:absolute;top:-14px;right:-14px;
+    width:40px;height:40px;border-radius:50%;
+    border:none;background:var(--accent);color:#fff;
+    font-size:20px;line-height:1;cursor:pointer;
+    box-shadow:0 6px 18px -6px rgba(0,0,0,.6);
+  }
+  .modal .close:hover{background:var(--accent-soft)}
+
+  /* ---------- 说明区 ---------- */
+  .about{
+    margin-top:64px;padding:34px 36px;border:1px solid var(--line);
+    border-radius:14px;background:var(--card);
+    display:grid;grid-template-columns:1.4fr 1fr;gap:36px;
+  }
+  .about h2{font-size:20px;font-weight:600;margin-bottom:14px;letter-spacing:.06em}
+  .about p{font-size:14px;color:var(--ink-soft);margin-bottom:12px}
+  .about ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .about li{
+    font-size:13px;color:var(--ink-soft);padding-left:16px;position:relative;
+  }
+  .about li::before{
+    content:"";position:absolute;left:0;top:.72em;
+    width:6px;height:6px;border-radius:50%;background:var(--gold);
+  }
+  .about .panel{background:var(--paper);border-radius:11px;padding:22px 24px}
+  .about .panel h4{
+    font-size:13px;letter-spacing:.16em;color:var(--accent);
+    font-family:"Helvetica Neue",Arial,sans-serif;margin-bottom:12px;
+  }
+
+  footer{
+    margin-top:56px;padding:30px 0 54px;
+    border-top:1px solid var(--line);
+    font-size:13px;color:var(--ink-faint);
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  }
+
+  @media(max-width:760px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .about{grid-template-columns:1fr;padding:26px 22px;gap:24px}
+    .wrap{padding:0 18px}
+    header{padding:44px 0 30px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Course Works · 平时作业</div>
+    <h1>胡维维<span class="sep">·</span>作品集</h1>
+    <p class="sub">广播电视编导方向平时作业汇总 —— 视觉设计、节目包装与动态影像实验共九件，均为课程实作成果。</p>
+    <div class="meta-row">
+      <span>学号 <b>P251012162</b></span>
+      <span>姓名 <b>胡维维</b></span>
+      <span>规格 <b>1920×1080</b></span>
+      <span>帧率 <b>30fps</b></span>
+      <span>件数 <b>9</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="stats">
+    <div><div class="n">9</div><div class="l">作品件数</div></div>
+    <div><div class="n">18</div><div class="l">画幅规格 16:9 / 1080P</div></div>
+    <div><div class="n">2'54"</div><div class="l">总时长</div></div>
+    <div><div class="n">9</div><div class="l">全部在线播放</div></div>
+  </div>
+
+  <div class="sec-head">
+    <h2>作品一览</h2>
+    <div class="rule"></div>
+    <div class="note">点击任意封面即在线播放 · 支持全屏与拖动进度</div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="about">
+    <div>
+      <h2>关于本页</h2>
+      <p>本页把九件平时作业汇集在一起，打开即可在线播放，无需下载、不用登录，链接长期有效。</p>
+      <p>作品覆盖编导课程的三类基础训练：</p>
+      <ul>
+        <li><b>节目包装</b>　节目导视一 / 二 / 三、电视导视四 —— 栏目形象与导视节奏的整段练习</li>
+        <li><b>图形与动态</b>　多图位移、画轴展开 —— 画面排版与静态图向动态转化的实验</li>
+        <li><b>主题影像</b>　座右铭作业、民大的春夏秋冬、这里是贵州 —— 从文字、校园到地域的主题短片</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>技术说明</h4>
+      <ul>
+        <li>全部为 H.264 / AAC 编码，主流浏览器可直接播放</li>
+        <li>已做 moov 前置优化，支持边下边播与拖动进度条</li>
+        <li>静态托管，无需登录，链接长期有效不会过期</li>
+        <li>原片 1080P 完整保留本地，线上为便于加载的优化版本</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div>胡维维 · P251012162 · 平时作业作品集</div>
+  <div>原片 1080P 完整保留于本地 · 线上为便于播放的优化版本</div>
+</footer>
+
+<script>
+const WORKS = [
+  {i:"01", t:"座右铭作业",     tag:"诗词视觉",   f:"v-01.mp4", c:"cover-01.jpg", d:"20秒",  p:"以苏轼词句为主题的文字影像，将古典诗词与春日景物并置，用画面节奏托住文字情绪。"},
+  {i:"02", t:"节目导视一",     tag:"节目包装",   f:"v-02.mp4", c:"cover-02.jpg", d:"28秒",  p:"节目前导视包装，以春节晚会节目单为视觉母题，完成栏目形象与节奏的整段呈现。"},
+  {i:"03", t:"节目导视二",     tag:"节目包装",   f:"v-03.mp4", c:"cover-03.jpg", d:"25秒",  p:"节目导视第二版，以海洋与海岛为场景基底，测试不同题材下的导视包装语气。"},
+  {i:"04", t:"节目导视三",     tag:"节目包装",   f:"v-04.mp4", c:"cover-04.jpg", d:"5秒",   p:"导视短版，主打单日版面主题，用极短时长完成一次完整的信息抛出。"},
+  {i:"05", t:"多图位移",       tag:"图形设计",   f:"v-05.mp4", c:"cover-05.jpg", d:"27秒",  p:"多图位移排版练习，以川菜为题材，用胶片式画格铺陈菜品，训练画面的运动层次。"},
+  {i:"06", t:"电视导视四",     tag:"节目包装",   f:"v-06.mp4", c:"cover-06.jpg", d:"19秒",  p:"导视第四版，采用花窗取景的框式构图，把人物与秋景嵌进传统纹样之中。"},
+  {i:"07", t:"画轴展开",       tag:"动态演绎",   f:"v-07.mp4", c:"cover-07.jpg", d:"23秒",  p:"水墨长卷的展开式演绎，让静态画卷在时间轴上徐徐呈现，练习画面与文字的同频。"},
+  {i:"08", t:"民大的春夏秋冬", tag:"校园影像",   f:"v-08.mp4", c:"cover-08.jpg", d:"13秒",  p:"以四季为线索的校园影像，三联画并置秋叶、冬雪与冬日校园，串起一年的光景。"},
+  {i:"09", t:"这里是贵州",     tag:"地域宣传",   f:"v-09.mp4", c:"cover-09.jpg", d:"13秒",  p:"贵州地域形象短片，山水实拍配水墨片头，在短时间内立起一处地方的视觉印象。"}
+];
+
+const grid = document.getElementById("grid");
+WORKS.forEach(w=>{
+  const el = document.createElement("div");
+  el.className = "card";
+  el.innerHTML = `
+    <div class="thumb">
+      <img src="assets/${w.c}" alt="${w.t}" loading="lazy">
+      <div class="play"><i></i></div>
+      <div class="idx">${w.i}</div>
+      <div class="dur">${w.d}</div>
+    </div>
+    <div class="body">
+      <div class="tag">${w.tag}</div>
+      <h3>${w.t}</h3>
+      <p>${w.p}</p>
+      <a class="dl" href="assets/${w.f}" download>下载此片（MP4）</a>
+    </div>`;
+  el.querySelector(".thumb").addEventListener("click", ()=>openModal(w));
+  grid.appendChild(el);
+});
+
+// 弹窗
+const modal = document.createElement("div");
+modal.className = "modal";
+modal.innerHTML = `<div class="box">
+  <button class="close" aria-label="关闭">×</button>
+  <video id="mv" controls playsinline preload="metadata"></video>
+  <div class="cap"><h3 id="mt"></h3><span id="ms"></span></div>
+</div>`;
+document.body.appendChild(modal);
+
+function openModal(w){
+  const v = modal.querySelector("#mv");
+  v.poster = "assets/" + w.c;
+  v.src = "assets/" + w.f;
+  modal.querySelector("#mt").textContent = w.i + "　" + w.t;
+  modal.querySelector("#ms").textContent = w.tag + " · " + w.d;
+  modal.classList.add("on");
+  v.play().catch(()=>{});
+}
+function closeModal(){
+  const v = modal.querySelector("#mv");
+  v.pause(); v.removeAttribute("src"); v.load();
+  modal.classList.remove("on");
+}
+modal.addEventListener("click", e=>{
+  if(e.target === modal || e.target.classList.contains("close")) closeModal();
+});
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); });
+</script>
+</body>
+</html>
